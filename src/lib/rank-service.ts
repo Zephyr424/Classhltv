@@ -34,6 +34,12 @@ export interface BoardEntry {
   rank: number | null;
   tier: Tier | null;
   absent: boolean;
+  /** 总分（领奖台展示用） */
+  total: number | null;
+  /** 有效科目均分 */
+  average: number | null;
+  /** 参与计分的科目数 */
+  subjectCount: number;
 }
 
 /** 依据成绩表重算批次段位快照与榜单草稿（不自动发布，历史批次禁止覆盖） */
@@ -134,7 +140,7 @@ export async function rebuildExamRanks(examId: string): Promise<{ students: numb
      ON CONFLICT (exam_id, board_type, COALESCE(subject, '')) DO NOTHING`,
     [examId],
   );
-  await cacheDelPrefix(`ch:board:${examId}:`);
+  await cacheDelPrefix(`ch:board:`);
   return { students: studentIds.length, subjects: subjectList };
 }
 
@@ -184,6 +190,10 @@ export async function getLeaderboardData(
       const rank = subject ? (st?.rank ?? null) : r.total_rank;
       const tier = subject ? (st?.tier ?? null) : r.total_tier;
       const absent = subject ? (st?.absent ?? true) : r.total_score === null;
+      const stats = r.subject_stats ? Object.values(r.subject_stats) : [];
+      const valid = stats.filter((s) => !s.absent && s.score !== null);
+      const sum = valid.reduce((a, s) => a + Number(s.score), 0);
+      const totalNum = r.total_score === null ? null : Number(r.total_score);
       return {
         studentId: r.student_id,
         name: r.name,
@@ -195,6 +205,9 @@ export async function getLeaderboardData(
         rank,
         tier,
         absent,
+        total: totalNum,
+        average: valid.length ? Math.round((sum / valid.length) * 10) / 10 : null,
+        subjectCount: valid.length,
       };
     })
     .filter((e) => (subject ? !e.absent : true))
@@ -206,5 +219,5 @@ export async function getLeaderboardData(
 }
 
 export async function invalidateExamCache(examId: string): Promise<void> {
-  await cacheDelPrefix(`ch:board:${examId}:`);
+  await cacheDelPrefix(`ch:board:`);
 }

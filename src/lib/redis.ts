@@ -83,5 +83,6 @@ export async function releaseLock(key: string): Promise<void> {
 }
 
 export function leaderboardCacheKey(examId: string, board: string, subject = ""): string {
-  return `ch:board:${examId}:${board}:${subject}`;
+  // v2：领奖台新增 total/average/subjectCount 字段，换 key 避免命中旧结构缓存
+  return `ch:board:v2:${examId}:${board}:${subject}`;
 }
