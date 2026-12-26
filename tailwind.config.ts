@@ -11,7 +11,7 @@ const config: Config = {
         crown: "#b8860b",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.04)",
+        card: "0 0 0 1px rgba(255,255,255,0.04), 0 20px 50px -24px rgba(0,0,0,0.65)",
       },
     },
   },

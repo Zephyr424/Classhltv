@@ -30,39 +30,43 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900 px-6 py-9 text-white shadow-card sm:px-10 sm:py-12">
-        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-400/20 blur-3xl" />
+      <section className="hero-panel relative overflow-hidden rounded-3xl border border-white/10 px-6 py-9 text-white shadow-card sm:px-10 sm:py-12">
+        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl animate-float-glow" />
+        <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-fuchsia-500/25 blur-3xl animate-float-glow" />
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent" />
         <div className="relative">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs text-amber-200">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-xs text-amber-200">
             <Crown size={13} /> FORBES OF THE CLASS
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">班级成绩「福布斯榜」</h1>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <span className="text-glow">班级成绩「福布斯榜」</span>
+          </h1>
           <p className="mt-2 max-w-xl text-sm text-slate-300">
             首富榜 · 单科首富榜 · PK 竞技场。五档段位，成绩说话，段位不决定胜负。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Link href="/rankings" className="btn-gold !px-5">查看首富榜 <ArrowRight size={15} /></Link>
-            <Link href="/pk" className="btn border border-white/20 bg-white/10 text-white hover:bg-white/20">进入 PK 榜</Link>
-            <Link href="/me" className="btn border border-white/20 bg-white/10 text-white hover:bg-white/20">我的主页</Link>
+            <Link href="/pk" className="btn border border-white/20 bg-white/10 text-white hover:bg-white/15">进入 PK 榜</Link>
+            <Link href="/me" className="btn border border-white/20 bg-white/10 text-white hover:bg-white/15">我的主页</Link>
           </div>
         </div>
       </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Link href="/rankings" className="card p-5 transition hover:-translate-y-0.5 hover:border-amber-300">
-          <Trophy className="text-amber-600" size={22} />
+        <Link href="/rankings" className="card p-5 transition hover:-translate-y-0.5 hover:border-amber-400/60">
+          <Trophy className="text-amber-400" size={22} />
           <h2 className="mt-3 font-bold">首富榜</h2>
-          <p className="mt-1 text-xs text-slate-500">总分排名，同分并列名次顺延</p>
+          <p className="mt-1 text-xs text-slate-400">总分排名，同分并列名次顺延</p>
         </Link>
-        <Link href="/rankings?board=subject" className="card p-5 transition hover:-translate-y-0.5 hover:border-amber-300">
-          <Medal className="text-blue-600" size={22} />
+        <Link href="/rankings?board=subject" className="card p-5 transition hover:-translate-y-0.5 hover:border-amber-400/60">
+          <Medal className="text-cyan-400" size={22} />
           <h2 className="mt-3 font-bold">单科首富榜</h2>
-          <p className="mt-1 text-xs text-slate-500">切换科目，查看单科段位</p>
+          <p className="mt-1 text-xs text-slate-400">切换科目，查看单科段位</p>
         </Link>
-        <Link href="/pk" className="card p-5 transition hover:-translate-y-0.5 hover:border-amber-300">
-          <Swords className="text-rose-600" size={22} />
+        <Link href="/pk" className="card p-5 transition hover:-translate-y-0.5 hover:border-amber-400/60">
+          <Swords className="text-rose-400" size={22} />
           <h2 className="mt-3 font-bold">PK 榜</h2>
-          <p className="mt-1 text-xs text-slate-500">1v1 自动结算，以下克上有标记</p>
+          <p className="mt-1 text-xs text-slate-400">1v1 自动结算，以下克上有标记</p>
         </Link>
       </div>
 
@@ -76,7 +80,7 @@ export default function HomePage() {
         ) : exams.length === 0 ? (
           <p className="mt-4 text-sm text-slate-400">暂无已发布批次，等待老师导入并发布成绩。</p>
         ) : (
-          <div className="mt-4 divide-y divide-slate-100">
+          <div className="mt-4 divide-y divide-white/5">
             {exams.map((e) => (
               <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <div>

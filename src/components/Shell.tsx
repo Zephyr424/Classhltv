@@ -39,13 +39,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#070b18]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-amber-400 to-yellow-600 text-white shadow-sm">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-amber-300 via-orange-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/30">
               <Crown size={17} />
             </span>
-            <span className="text-base">classhltv</span>
+            <span className="text-base text-glow">classhltv</span>
             <span className="hidden text-xs font-normal text-slate-400 sm:inline">班级成绩福布斯榜</span>
           </Link>
           <nav className="flex items-center gap-1 overflow-x-auto">
@@ -57,7 +57,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   key={n.href}
                   href={n.href}
                   className={`flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium sm:text-sm ${
-                    active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"
+                    active ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/25" : "text-slate-300 hover:bg-white/10"
                   }`}
                 >
                   <Icon size={14} />
@@ -69,7 +69,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/teacher"
                 className={`flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium sm:text-sm ${
-                  pathname.startsWith("/teacher") ? "bg-amber-600 text-white" : "text-amber-700 hover:bg-amber-50"
+                  pathname.startsWith("/teacher") ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white" : "text-amber-300 hover:bg-amber-400/10"
                 }`}
               >
                 <Users size={14} />
@@ -77,7 +77,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             )}
             {loaded && user ? (
-              <button onClick={logout} className="ml-1 flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="退出登录">
+              <button onClick={logout} className="ml-1 flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-slate-400 hover:bg-white/10 hover:text-white" title="退出登录">
                 <LogOut size={14} />
                 <span className="hidden sm:inline">{user.nickname || user.name}</span>
               </button>
@@ -88,7 +88,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       {loaded && user?.must_change_password && pathname !== "/settings" && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm px-4 py-2 text-center">
+        <div className="bg-amber-400/10 border-b border-amber-400/30 text-amber-200 text-xs sm:text-sm px-4 py-2 text-center">
           首次登录需修改初始密码 → <Link href="/settings?force=1" className="font-semibold underline">立即修改</Link>
         </div>
       )}

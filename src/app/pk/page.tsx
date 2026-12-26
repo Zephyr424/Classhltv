@@ -154,7 +154,7 @@ export default function PkPage() {
         </form>
       )}
 
-      {msg && <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-sm text-amber-800">{msg}</div>}
+      {msg && <div className="rounded-xl bg-amber-400/10 border border-amber-400/30 px-4 py-2.5 text-sm text-amber-200">{msg}</div>}
 
       <div className="card overflow-hidden">
         {!examId ? (
@@ -162,7 +162,7 @@ export default function PkPage() {
         ) : battles.length === 0 ? (
           <p className="p-8 text-center text-sm text-slate-400">暂无已结算的 PK 对战</p>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-white/5">
             {battles.map((b) => {
               const isChallenger = me?.id === b.challengerId;
               const myResult = b.result === "draw" ? "draw" : (isChallenger ? b.result : b.result === "win" ? "lose" : "win");
@@ -170,14 +170,14 @@ export default function PkPage() {
                 <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
                   <div className="flex items-center gap-3">
                     <div className="text-right min-w-[90px]">
-                      <Link href={`/students/${b.challengerId}`} className="text-sm font-semibold hover:text-amber-700">
+                      <Link href={`/students/${b.challengerId}`} className="text-sm font-semibold hover:text-amber-300">
                         {b.challenger}
                       </Link>
                       <div className="mt-0.5"><TierBadge tier={b.challengerTier as any} /></div>
                     </div>
-                    <div className="rounded-lg bg-slate-100 px-2 py-1 text-xs font-bold text-slate-500">VS</div>
+                    <div className="rounded-lg bg-white/10 px-2 py-1 text-xs font-bold text-slate-400">VS</div>
                     <div className="min-w-[90px]">
-                      <Link href={`/students/${b.opponentId}`} className="text-sm font-semibold hover:text-amber-700">
+                      <Link href={`/students/${b.opponentId}`} className="text-sm font-semibold hover:text-amber-300">
                         {b.opponent}
                       </Link>
                       <div className="mt-0.5"><TierBadge tier={b.opponentTier as any} /></div>
@@ -186,10 +186,10 @@ export default function PkPage() {
                   <div className="flex items-center gap-3 text-sm">
                     <span className="text-xs text-slate-400">{b.type === "total" ? "总分" : b.subject}</span>
                     <span className="tabular-nums font-medium">{b.challengerScore} : {b.opponentScore}</span>
-                    <span className={`pill ${myResult === "win" ? "bg-emerald-100 text-emerald-700" : myResult === "lose" ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600"}`}>
+                    <span className={`pill ${myResult === "win" ? "bg-emerald-400/20 text-emerald-300" : myResult === "lose" ? "bg-rose-400/20 text-rose-300" : "bg-white/10 text-slate-300"}`}>
                       {myResult === "win" ? "胜" : myResult === "lose" ? "负" : "平"}
                     </span>
-                    {b.upset && <span className="pill bg-amber-100 text-amber-800"><Zap size={11} /> 以下克上</span>}
+                    {b.upset && <span className="pill bg-amber-400/20 text-amber-200"><Zap size={11} /> 以下克上</span>}
                   </div>
                 </div>
               );

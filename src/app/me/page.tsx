@@ -21,7 +21,7 @@ export default function MePage() {
     return (
       <div className="card mx-auto max-w-md p-10 text-center">
         <h1 className="text-lg font-bold">请先登录</h1>
-        <p className="mt-1 text-sm text-slate-500">登录后查看个人成绩、段位与 PK 战绩</p>
+        <p className="mt-1 text-sm text-slate-400">登录后查看个人成绩、段位与 PK 战绩</p>
         <Link href="/login" className="btn-primary mt-5">去登录</Link>
       </div>
     );

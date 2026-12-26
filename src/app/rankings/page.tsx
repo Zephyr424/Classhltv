@@ -72,11 +72,11 @@ export default function RankingsPage() {
             <option value="">选择考试批次</option>
             {exams.map((e) => <option key={e.id} value={e.id}>{e.name}{e.exam_date ? ` (${e.exam_date})` : ""}</option>)}
           </select>
-          <div className="flex rounded-xl border border-slate-200 bg-white p-0.5">
-            <button onClick={() => setBoard("total")} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${board === "total" ? "bg-slate-900 text-white" : "text-slate-600"}`}>
+          <div className="flex rounded-xl border border-white/10 bg-white/[0.06] p-0.5">
+            <button onClick={() => setBoard("total")} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${board === "total" ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/25" : "text-slate-300"}`}>
               <Trophy size={13} className="mr-1 inline" />首富榜
             </button>
-            <button onClick={() => setBoard("subject")} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${board === "subject" ? "bg-slate-900 text-white" : "text-slate-600"}`}>
+            <button onClick={() => setBoard("subject")} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${board === "subject" ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/25" : "text-slate-300"}`}>
               <Medal size={13} className="mr-1 inline" />单科首富榜
             </button>
           </div>
@@ -101,7 +101,7 @@ export default function RankingsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs text-slate-500">
+              <thead className="bg-white/5 text-left text-xs text-slate-400">
                 <tr>
                   <th className="px-4 py-3 w-16">名次</th>
                   <th className="px-4 py-3">学生</th>
@@ -110,24 +110,24 @@ export default function RankingsPage() {
                   <th className="px-4 py-3 text-right hidden sm:table-cell">学号</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/5">
                 {entries.map((e) => {
                   const isMe = me?.id === e.studentId;
                   return (
-                    <tr key={e.studentId} className={isMe ? "bg-amber-50/70" : "hover:bg-slate-50/60"}>
+                    <tr key={e.studentId} className={isMe ? "bg-amber-400/15" : "hover:bg-white/5"}>
                       <td className="px-4 py-3 font-bold tabular-nums">
                         {e.rank && e.rank <= 3 ? (
-                          <span className={e.rank === 1 ? "text-amber-600" : "text-slate-700"}>
+                          <span className={e.rank === 1 ? "text-amber-400" : "text-slate-200"}>
                             {["🥇", "🥈", "🥉"][e.rank - 1]} {e.rank}
                           </span>
                         ) : e.rank ?? "—"}
                       </td>
                       <td className="px-4 py-3">
-                        <Link href={`/students/${e.studentId}`} className="flex items-center gap-2 font-medium hover:text-amber-700">
-                          <span className="grid h-7 w-7 place-items-center rounded-full bg-slate-100 text-xs font-bold">
+                        <Link href={`/students/${e.studentId}`} className="flex items-center gap-2 font-medium hover:text-amber-300">
+                          <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-xs font-bold">
                             {e.avatarUrl ? <img src={e.avatarUrl} alt="" className="h-7 w-7 rounded-full object-cover" /> : (e.nickname || e.name).slice(0, 1)}
                           </span>
-                          <span>{e.nickname || e.name}{isMe && <span className="ml-1 text-[10px] text-amber-700">(我)</span>}</span>
+                          <span>{e.nickname || e.name}{isMe && <span className="ml-1 text-[10px] text-amber-300">(我)</span>}</span>
                         </Link>
                       </td>
                       <td className="px-4 py-3"><TierBadge tier={e.tier as any} /></td>

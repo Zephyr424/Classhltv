@@ -114,12 +114,12 @@ export default function SettingsPage() {
       </div>
 
       {force && user.must_change_password && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
           首次登录或更换初始密码后，请先修改密码。
         </div>
       )}
-      {msg && <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm text-emerald-800">{msg}</div>}
-      {err && <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-sm text-rose-700">{err}</div>}
+      {msg && <div className="rounded-xl bg-emerald-400/10 border border-emerald-400/30 px-4 py-2.5 text-sm text-emerald-300">{msg}</div>}
+      {err && <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-2.5 text-sm text-rose-300">{err}</div>}
 
       <section className="card p-5">
         <h2 className="font-bold">修改密码</h2>
@@ -153,7 +153,7 @@ export default function SettingsPage() {
         {!privacy ? (
           <p className="mt-4 text-sm text-slate-400">加载中…</p>
         ) : (
-          <div className="mt-4 divide-y divide-slate-100">
+          <div className="mt-4 divide-y divide-white/5">
             {PRIVACY_ITEMS.map((item) => (
               <label key={item.key} className="flex cursor-pointer items-center justify-between gap-4 py-3">
                 <div>

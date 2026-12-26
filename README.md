@@ -21,7 +21,7 @@ cp .env.example .env.local   # 填 DATABASE_URL / SESSION_SECRET / ZHIPU_API_KEY
 npm run dev                  # http://localhost:3000
 ```
 
-首次登录会自动创建老师账号（默认 `teacher` / `admin123456`，可用 `SEED_TEACHER_USERNAME` / `SEED_TEACHER_PASSWORD` 覆盖），登录后强制改密。
+登录页输入**名字**（姓名 / 昵称，老师可输入「班主任」或账号名）与密码。首次登录会自动创建老师账号（默认 `teacher` / `admin123456`，可用 `SEED_TEACHER_USERNAME` / `SEED_TEACHER_PASSWORD` 覆盖），登录后强制改密；若班级存在同名同学，系统会提示改用学号登录。
 
 ## 部署到 Vercel
 

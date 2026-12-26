@@ -304,20 +304,20 @@ export default function TeacherPage() {
         <button className="btn-ghost !py-1.5 text-xs" onClick={refresh}><RefreshCw size={13} /> 刷新</button>
       </div>
 
-      <div className="flex gap-1 overflow-x-auto border-b border-slate-200 pb-1">
+      <div className="flex gap-1 overflow-x-auto border-b border-white/10 pb-1">
         {TABS.map((t) => {
           const Icon = t.icon;
           return (
             <button key={t.key} onClick={() => setTab(t.key)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium sm:text-sm ${tab === t.key ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium sm:text-sm ${tab === t.key ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/25" : "text-slate-300 hover:bg-white/10"}`}>
               <Icon size={14} />{t.label}
             </button>
           );
         })}
       </div>
 
-      {msg && <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm text-emerald-800">{msg}</div>}
-      {err && <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-sm text-rose-700">{err}</div>}
+      {msg && <div className="rounded-xl bg-emerald-400/10 border border-emerald-400/30 px-4 py-2.5 text-sm text-emerald-300">{msg}</div>}
+      {err && <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-2.5 text-sm text-rose-300">{err}</div>}
 
       {tab === "import" && (
         <div className="space-y-5">
@@ -344,17 +344,17 @@ export default function TeacherPage() {
             {!data?.jobs.length ? (
               <p className="mt-3 text-sm text-slate-400">暂无任务</p>
             ) : (
-              <div className="mt-3 divide-y divide-slate-100">
+              <div className="mt-3 divide-y divide-white/5">
                 {data.jobs.map((j) => (
                   <div key={j.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                     <div>
                       <div className="text-sm font-medium">{j.file_name} <span className="ml-1 text-xs text-slate-400">{j.exam_name || ""}</span></div>
                       <div className="text-xs text-slate-400">{new Date(j.created_at).toLocaleString("zh-CN")} · {j.status}</div>
-                      {j.error && <div className="mt-1 text-xs text-rose-600">{j.error}</div>}
+                      {j.error && <div className="mt-1 text-xs text-rose-400">{j.error}</div>}
                     </div>
                     <div className="flex gap-2">
                       {j.status === "pending" && <button className="btn-gold !py-1.5 text-xs" onClick={() => startParse(j.id)} disabled={busy}><Play size={12} />开始 AI 解析</button>}
-                      {j.status === "processing" && <span className="pill bg-amber-100 text-amber-800">解析中…</span>}
+                      {j.status === "processing" && <span className="pill bg-amber-400/20 text-amber-200">解析中…</span>}
                       {j.status === "failed" && <button className="btn-ghost !py-1.5 text-xs" onClick={() => startParse(j.id)} disabled={busy}>重新解析</button>}
                       <button className="btn-ghost !py-1.5 text-xs" onClick={() => setActiveJob(j)}>查看映射</button>
                     </div>
@@ -368,16 +368,16 @@ export default function TeacherPage() {
             <div className="card space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-bold">列映射与数据校验 · {activeJob.file_name}</h2>
-                <span className="pill bg-slate-100 text-slate-600">{activeJob.status}</span>
+                <span className="pill bg-white/10 text-slate-300">{activeJob.status}</span>
               </div>
 
               {activeJob.preview_json && (
-                <div className="space-y-2 rounded-xl bg-slate-50 p-4 text-xs">
+                <div className="space-y-2 rounded-xl bg-white/5 p-4 text-xs">
                   <div>读取到 <b>{activeJob.preview_json.rows.length}</b> 条成绩单元格 · 识别科目：{activeJob.preview_json.detectedSubjects.join("、") || "无"}</div>
-                  {activeJob.preview_json.requireManual && <div className="font-medium text-amber-700">⚠ 置信度低或映射不完整，必须人工核对后确认</div>}
-                  {activeJob.preview_json.errors.slice(0, 10).map((e, i) => <div key={i} className="text-rose-700">✗ {e}</div>)}
-                  {activeJob.preview_json.warnings.slice(0, 10).map((w, i) => <div key={i} className="text-amber-700">! {w}</div>)}
-                  {activeJob.preview_json.errors.length > 10 && <div className="text-rose-700">…另有 {activeJob.preview_json.errors.length - 10} 项错误</div>}
+                  {activeJob.preview_json.requireManual && <div className="font-medium text-amber-300">⚠ 置信度低或映射不完整，必须人工核对后确认</div>}
+                  {activeJob.preview_json.errors.slice(0, 10).map((e, i) => <div key={i} className="text-rose-300">✗ {e}</div>)}
+                  {activeJob.preview_json.warnings.slice(0, 10).map((w, i) => <div key={i} className="text-amber-300">! {w}</div>)}
+                  {activeJob.preview_json.errors.length > 10 && <div className="text-rose-300">…另有 {activeJob.preview_json.errors.length - 10} 项错误</div>}
                 </div>
               )}
 
@@ -388,7 +388,7 @@ export default function TeacherPage() {
                     <textarea className="input min-h-[240px] font-mono text-xs" value={mappingText} onChange={(e) => setMappingText(e.target.value)} />
                   </div>
                   {activeJob.preview_json?.warnings.length ? (
-                    <label className="flex items-center gap-2 text-xs text-slate-600">
+                    <label className="flex items-center gap-2 text-xs text-slate-300">
                       <input type="checkbox" checked={ackWarnings} onChange={(e) => setAckWarnings(e.target.checked)} />
                       已核对总分不一致等 {activeJob.preview_json.warnings.length} 项警告，仍确认入库
                     </label>
@@ -400,7 +400,7 @@ export default function TeacherPage() {
                 </>
               )}
               {activeJob.status === "failed" && (
-                <p className="text-xs text-slate-500">AI 解析失败可点「重新解析」；连续失败可直接编辑 JSON 做人工映射（GLM 连续失败时降级 glm-4-flash-250414，仍失败转人工）。</p>
+                <p className="text-xs text-slate-400">AI 解析失败可点「重新解析」；连续失败可直接编辑 JSON 做人工映射（GLM 连续失败时降级 glm-4-flash-250414，仍失败转人工）。</p>
               )}
             </div>
           )}
@@ -415,7 +415,7 @@ export default function TeacherPage() {
               <div key={e.id} className="card p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="font-bold">{e.name} {e.published && <span className="pill bg-emerald-100 text-emerald-700 ml-1">已发布</span>}</div>
+                    <div className="font-bold">{e.name} {e.published && <span className="pill bg-emerald-400/20 text-emerald-300 ml-1">已发布</span>}</div>
                     <div className="text-xs text-slate-400">{e.exam_date || "无日期"} · {e.score_rows} 条成绩 · {e.snapshot_rows} 份段位快照 · 科目：{e.subjects?.join("、") || "未生成"}</div>
                   </div>
                   <button className={e.published ? "btn-ghost !py-1.5 text-xs" : "btn-gold !py-1.5 text-xs"} disabled={busy}
@@ -424,11 +424,11 @@ export default function TeacherPage() {
                   </button>
                 </div>
                 {boards.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-3">
                     {boards.map((b, i) => (
                       <button key={i} disabled={busy}
                         onClick={() => setPublish(e.id, !b.published, "board", b.board_type, b.subject)}
-                        className={`pill ${b.published ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"} hover:brightness-95`}>
+                        className={`pill ${b.published ? "bg-emerald-400/20 text-emerald-300" : "bg-white/10 text-slate-400"} hover:brightness-95`}>
                         {b.board_type === "total" ? "首富榜" : b.board_type === "subject" ? `单科·${b.subject}` : "PK榜"} · {b.published ? "已发布" : "草稿"}
                       </button>
                     ))}
@@ -458,7 +458,7 @@ export default function TeacherPage() {
           </div>
 
           {credentials.length > 0 && (
-            <div className="card space-y-3 border-amber-300 bg-amber-50/50 p-5">
+            <div className="card space-y-3 border-amber-400/40 bg-amber-400/10 p-5">
               <h2 className="font-bold">一次性初始密码表（仅显示本次）</h2>
               <div className="max-h-48 overflow-auto text-xs font-mono">
                 {credentials.map((c) => <div key={c.username}>{c.username} · {c.name} · <b>{c.password}</b></div>)}
@@ -471,15 +471,15 @@ export default function TeacherPage() {
             <h2 className="font-bold">学生账号（{data?.students.length ?? 0}）</h2>
             <div className="mt-3 max-h-[420px] overflow-auto">
               <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-slate-50 text-left text-xs text-slate-500">
+                <thead className="sticky top-0 bg-white/5 text-left text-xs text-slate-400">
                   <tr><th className="px-3 py-2">学号</th><th className="px-3 py-2">姓名</th><th className="px-3 py-2">昵称</th><th className="px-3 py-2">状态</th><th className="px-3 py-2 text-right">操作</th></tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/5">
                   {data?.students.map((s) => (
                     <tr key={s.id}>
                       <td className="px-3 py-2 font-mono text-xs">{s.student_no || s.username}</td>
                       <td className="px-3 py-2">{s.name}</td>
-                      <td className="px-3 py-2 text-xs text-slate-500">{s.nickname}</td>
+                      <td className="px-3 py-2 text-xs text-slate-400">{s.nickname}</td>
                       <td className="px-3 py-2 text-xs text-slate-400">{s.must_change_password ? "待改密" : s.status}</td>
                       <td className="px-3 py-2 text-right">
                         <button className="btn-ghost !px-2 !py-1 text-xs" disabled={busy} onClick={() => resetPassword(s)}>
@@ -491,7 +491,7 @@ export default function TeacherPage() {
                 </tbody>
               </table>
             </div>
-            {resetTarget && <p className="mt-2 text-xs text-slate-500">已为 {resetTarget.name} 生成新密码，见上方密码表。</p>}
+            {resetTarget && <p className="mt-2 text-xs text-slate-400">已为 {resetTarget.name} 生成新密码，见上方密码表。</p>}
           </div>
         </div>
       )}
@@ -572,10 +572,10 @@ export default function TeacherPage() {
               <div className="flex items-end"><button className="btn-gold w-full" disabled={busy}>创建约定</button></div>
             </form>
             {(data?.pendingPk.length ?? 0) > 0 && (
-              <div className="border-t border-slate-100 pt-3 text-xs">
+              <div className="border-t border-white/10 pt-3 text-xs">
                 <div className="font-semibold">待结算（{data?.pendingPk.length}）</div>
                 {data?.pendingPk.map((p: any) => (
-                  <div key={p.id} className="py-1.5 text-slate-500">
+                  <div key={p.id} className="py-1.5 text-slate-400">
                     {p.exam_name} · {p.challenger_name} vs {p.opponent_name} · {p.type === "total" ? "总分" : p.subject}
                   </div>
                 ))}
@@ -598,10 +598,10 @@ export default function TeacherPage() {
             <h2 className="font-bold">审计日志</h2>
             <div className="mt-3 max-h-[480px] overflow-auto">
               <table className="w-full text-xs">
-                <thead className="sticky top-0 bg-slate-50 text-left text-slate-500">
+                <thead className="sticky top-0 bg-white/5 text-left text-slate-400">
                   <tr><th className="px-3 py-2">时间</th><th className="px-3 py-2">操作人</th><th className="px-3 py-2">动作</th><th className="px-3 py-2">对象</th><th className="px-3 py-2">结果</th><th className="px-3 py-2">备注</th></tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/5">
                   {data?.audits.map((a) => (
                     <tr key={a.id}>
                       <td className="px-3 py-2 whitespace-nowrap">{new Date(a.created_at).toLocaleString("zh-CN")}</td>
@@ -609,7 +609,7 @@ export default function TeacherPage() {
                       <td className="px-3 py-2 font-mono">{a.action}</td>
                       <td className="px-3 py-2">{a.target}</td>
                       <td className="px-3 py-2">{a.result}</td>
-                      <td className="px-3 py-2 text-slate-500">{a.note}</td>
+                      <td className="px-3 py-2 text-slate-400">{a.note}</td>
                     </tr>
                   ))}
                 </tbody>
