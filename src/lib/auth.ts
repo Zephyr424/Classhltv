@@ -2,6 +2,7 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { query, sql } from "@/lib/db";
+import { ensureSchema } from "@/lib/schema";
 
 const scryptAsync = promisify(scrypt);
 export const SESSION_COOKIE = "ch_session";
@@ -70,6 +71,7 @@ function sha256(value: string): string {
 
 /** 首次部署自动创建老师账号（仅当 users 表为空） */
 export async function ensureSeedTeacher(): Promise<void> {
+  await ensureSchema();
   const existing = await query<{ count: string }>("SELECT COUNT(*)::text AS count FROM users");
   if (Number(existing[0]?.count ?? 0) > 0) return;
   const username = process.env.SEED_TEACHER_USERNAME || "teacher";
